@@ -1,0 +1,119 @@
+- id: gotham_desligamento_automatico
+  alias: Gotham - Desligar Bat-Sinal após 30 segundos
+  description: Desliga automaticamente o Bat-Sinal após 30 segundos ligado.
+  triggers:
+  - trigger: state
+    entity_id: light.gotham_bat_sinal
+    to: 'on'
+  conditions: []
+  actions:
+  - delay:
+      seconds: 30
+  - condition: state
+    entity_id: light.gotham_bat_sinal
+    state: 'on'
+  - action: light.turn_off
+    target:
+      entity_id: light.gotham_bat_sinal
+  mode: restart
+- id: '1795974872216'
+  alias: Notificação
+  description: ''
+  triggers:
+  - trigger: light.turned_on
+    target:
+      entity_id: light.gotham_bat_sinal
+    options:
+      behavior: each
+      for: 00:00:00
+  conditions: []
+  actions:
+  - action: script.reload
+    metadata: {}
+    data: {}
+  - action: script.turn_on
+    metadata: {}
+    target:
+      entity_id: script.notificacao_bat_signal
+    data: {}
+  mode: single
+- id: '1795976300525'
+  alias: Notificação Celular
+  description: ''
+  triggers:
+  - trigger: light.turned_on
+    target:
+      entity_id: light.gotham_bat_sinal
+    options:
+      behavior: each
+      for: 00:00:00
+  conditions: []
+  actions:
+  - action: notify.mobile_app_sm_s721b
+    metadata: {}
+    data:
+      message: Bat Signal ativo
+  mode: single
+- id: '1795981741620'
+  alias: Notificação NODE_A OFF
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.bat_button
+    from:
+    - 'on'
+    to:
+    - 'off'
+  conditions: []
+  actions:
+  - action: script.turn_on
+    metadata: {}
+    target:
+      entity_id: script.nodea_offline
+    data: {}
+  mode: single
+- id: '1795984353895'
+  alias: Notificação NODE_B OFF
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id: []
+    from:
+    - 'on'
+    to:
+    - unknown
+  - trigger: state
+    entity_id:
+    - binary_sensor.bat_node_b
+    from:
+    - 'on'
+    to:
+    - 'off'
+  conditions: []
+  actions:
+  - action: script.turn_on
+    metadata: {}
+    target:
+      entity_id: script.node_b_offline
+    data: {}
+  mode: single
+- id: '1795985102903'
+  alias: Notificação NODE_A OFF
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.bat_button
+    from:
+    - 'on'
+    to:
+    - 'off'
+  conditions: []
+  actions:
+  - action: script.turn_on
+    metadata: {}
+    target:
+      entity_id: script.nodea_offline
+    data: {}
+  mode: single

@@ -1,0 +1,25 @@
+notificacao_bat_signal:
+  sequence:
+  - action: persistent_notification.create
+    metadata: {}
+    data:
+      message: BAT_SIGNAL ATIVO
+      title: GOTHAM - BAT-SINAL
+  alias: Notificação Bat_Signal
+  description: ''
+nodea_offline:
+  sequence:
+  - action: persistent_notification.create
+    metadata: {}
+    data:
+      message: NODE_A OFFLINE
+  alias: NODEA OFFLINE
+  description: ''
+node_b_offline:
+  sequence:
+  - action: persistent_notification.create
+    metadata: {}
+    data:
+      message: NODE_B OFFLINE
+  alias: NODE B OFFLINE
+  description: ''

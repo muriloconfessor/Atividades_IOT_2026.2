@@ -1,0 +1,31 @@
+default_config:
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+mqtt:
+  light:
+    - name: "Gotham Bat-Sinal"
+      unique_id: gotham_bat_sinal_yaml
+      command_topic: "gotham/dpgc/murilo_caua_esdras/batsignal"
+      state_topic: "gotham/dpgc/murilo_caua_esdras/status"
+      payload_on: "BAT_SIGNAL_ON"
+      payload_off: "BAT_SIGNAL_OFF"
+      state_value_template: >
+        {{ 'BAT_SIGNAL_ON' if value == 'LED_LIGADO' else 'BAT_SIGNAL_OFF' }}
+      qos: 1
+      optimistic: false
+  binary_sensor:
+    - name: "BAT-BUTTON"
+      unique_id: gotham_bat_button_availability
+      state_topic: "gotham/dpgc/batsignal/test"
+      payload_on: "ONLINE"
+      payload_off: "OFFLINE"
+      device_class: connectivity
+    - name: "BAT-NODE-B"
+      unique_id: gotham_node_b_availability
+      state_topic: "gotham/dpgc/batsignal/node_b/availability"
+      payload_on: "ONLINE"
+      payload_off: "OFFLINE"
+      device_class: connectivity
